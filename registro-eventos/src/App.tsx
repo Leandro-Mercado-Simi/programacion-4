@@ -7,11 +7,16 @@ import "./styles/globals.css"
 import { usersMock } from './utils/users.mock'
 import ParticipantsGrid from './modules/Participants'
 import type { User } from './types/user.types'
+import CustomButton from './components/ui/Button'
 
 
 function App() {
 
-  const [users, setUsers] = useState<User[]>(usersMock);
+  const [users, setUsers] = useState<User[]>(() => {
+    const storedUsers = localStorage.getItem("users")
+    return storedUsers ? JSON.parse(storedUsers) : usersMock
+  });
+
   const [isVisible, setIsVisible] = useState(false)
 
   const headerRef = useRef<HTMLDivElement | null>(null);
@@ -31,6 +36,11 @@ function App() {
     })
   };
 
+  const resetData = () => {
+    localStorage.removeItem("users")
+    setUsers(usersMock)
+  }
+
   useEffect(() => {
     const toggleVisibility = () => {
       if (window.pageYOffset > 300) {
@@ -46,17 +56,24 @@ function App() {
 
   }, [])
 
+  useEffect(() => {
+    localStorage.setItem("users", JSON.stringify(users))
+  }, [users])
+
   return (
     <>
       <section ref={headerRef}>
         <Navbar scrollToSection={scrollToSection} />
         <Header scrollToForm={() => scrollToSection('form')} />
       </section>
-      <section ref={formRef} id="form" className='form-container bg-dark-surface'>
+      <section ref={formRef} className='form-container bg-dark-surface'>
         <Form setUsers={setUsers} />
       </section >
       <section ref={participantsRef} className='participants-section' >
-        <ParticipantsGrid users={users} />
+        <ParticipantsGrid users={users} setUsers={setUsers} />
+        <div className='w-full flex justify-center mt-4'>
+          <CustomButton variant='secondary' size='md' onClick={() => resetData()} >Resetear Datos</CustomButton>
+        </div>
       </section>
       <button onClick={() => scrollToSection("header")} className='backToTopButton' style={{ display: isVisible ? 'block' : "none" }}>
         <svg
