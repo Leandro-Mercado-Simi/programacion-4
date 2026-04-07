@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="lista.styles.css" />
+    <title>Lista</title>
+  </head>
+  <body class="screen">
+    <nav class="nav-bar">
+      <div class="nav-logo-container"><h3>UTN</h3></div>
+      <div class="nav-user-container">
+        <button class="logout-btn" type="button" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </nav>
+    <div class="content-container">
+      <section class="main-container">
+        <form class="search-container" id="search-bar" novalidate>
+          <label for="search">Busqueda</label>
+          <input class="grid-input" type="text" id="search" placeholder="Busqueda" required />
+          <!-- <button type="submit" class="search-button">Buscar</button> -->
+        </form>
+        <div class="grid-container">
+          <table class="user-table">
+            <thead>
+              <tr class="user-table-header">
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Bloqueado</th>
+                <th>Apellido</th>
+                <th>Nombre</th>
+                <th>Bloquear</th>
+                <th>Desbloquear</th>
+              </tr>
+            </thead>
+            <tbody id="user-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <script src="lista.js"></script>
+  </body>
+</html>

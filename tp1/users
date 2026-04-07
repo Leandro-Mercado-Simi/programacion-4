@@ -1,0 +1,17 @@
+{
+  "usuario": "JDoe",
+  "clave": "qwer45",
+  "apellido": "Doe",
+  "nombre":"John",
+  "bloqueado": "y"
+}
+
+
+{
+  "usuario": "mesposito",
+  "clave": "123456",
+  "bloqueado": "N",
+  "apellido": "ESPOSITO",
+  "nombre": "MARCELA LILIANA"
+}
+
