@@ -4,18 +4,14 @@ import Header from './components/ui/Header'
 import Navbar from './components/ui/Navbar'
 import Form from './modules/Form'
 import "./styles/globals.css"
-import { usersMock } from './utils/users.mock'
 import ParticipantsGrid from './modules/Participants'
-import type { User } from './types/user.types'
 import CustomButton from './components/ui/Button'
+import useParticipants from './hooks/useParticipants'
 
 
 function App() {
 
-  const [users, setUsers] = useState<User[]>(() => {
-    const storedUsers = localStorage.getItem("users")
-    return storedUsers ? JSON.parse(storedUsers) : usersMock
-  });
+  const { participants, getAll, onAdd, onDelete } = useParticipants()
 
   const [isVisible, setIsVisible] = useState(false)
 
@@ -37,8 +33,7 @@ function App() {
   };
 
   const resetData = () => {
-    localStorage.removeItem("users")
-    setUsers(usersMock)
+    getAll()
   }
 
   useEffect(() => {
@@ -57,8 +52,9 @@ function App() {
   }, [])
 
   useEffect(() => {
-    localStorage.setItem("users", JSON.stringify(users))
-  }, [users])
+    getAll()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <>
@@ -67,10 +63,10 @@ function App() {
         <Header scrollToForm={() => scrollToSection('form')} />
       </section>
       <section ref={formRef} className='form-container bg-dark-surface'>
-        <Form setUsers={setUsers} />
+        <Form onAdd={onAdd} />
       </section >
       <section ref={participantsRef} className='participants-section' >
-        <ParticipantsGrid users={users} setUsers={setUsers} />
+        <ParticipantsGrid users={participants} onDelete={onDelete} />
         <div className='w-full flex justify-center mt-4'>
           <CustomButton variant='secondary' size='md' onClick={() => resetData()} >Resetear Datos</CustomButton>
         </div>

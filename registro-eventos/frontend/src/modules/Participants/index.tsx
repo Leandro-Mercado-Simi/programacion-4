@@ -5,10 +5,10 @@ import FilterBar from "../FilterBar"
 
 type ParticipantsProps = {
     users: User[],
-    setUsers: React.Dispatch<React.SetStateAction<User[]>>
+    onDelete: (id: number) => Promise<void>
 }
 
-const ParticipantsGrid = ({ users, setUsers }: ParticipantsProps) => {
+const ParticipantsGrid = ({ users, onDelete }: ParticipantsProps) => {
 
     const [currentPage, setCurrentPage] = useState(1);
     const [filters, setFilters] = useState({
@@ -49,7 +49,7 @@ const ParticipantsGrid = ({ users, setUsers }: ParticipantsProps) => {
     };
 
     const deleteParticipant = (id: number) => {
-        setUsers((prev) => prev.filter(user => user.id !== id))
+        onDelete(id)
         setCurrentPage(1);
     }
 

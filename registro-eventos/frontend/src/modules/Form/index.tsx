@@ -1,12 +1,11 @@
 import CustomInput from "../../components/ui/CustomInput"
 import { countriesOptions, levelOptions, modOptions, technologiesOptions } from "../../constants/user.options"
 import { useState } from "react"
-import { usersMock } from '../../utils/users.mock';
-import type { Modalidad, Nivel, Pais, Tecnologias, User } from "../../types/user.types";
+import type { CreateUser, Modalidad, Nivel, Pais, Tecnologias } from "../../types/user.types";
 import Toast from "../../components/ui/Toasts";
 
 type FormProps = {
-    setUsers: React.Dispatch<React.SetStateAction<User[]>>
+    onAdd: (newUser: CreateUser) => Promise<void>
 }
 
 interface FormData {
@@ -20,7 +19,7 @@ interface FormData {
     aceptaTerminos: boolean;
 }
 
-const Form = ({ setUsers }: FormProps) => {
+const Form = ({ onAdd }: FormProps) => {
 
     const [showToast, setShowToast] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -150,8 +149,7 @@ const Form = ({ setUsers }: FormProps) => {
         const isValid = validateForm();
 
         if (isValid) {
-            const newUser: User = {
-                id: usersMock.length + 1,
+            const newUser: CreateUser = {
                 nombre: formData.nombre,
                 email: formData.email,
                 edad: Number(formData.edad),
@@ -162,7 +160,9 @@ const Form = ({ setUsers }: FormProps) => {
                 aceptaTerminos: formData.aceptaTerminos
             }
 
-            setUsers((prevState: User[]) => [...prevState, newUser])
+            // console.log("FORMDATA: ", formData)
+
+            onAdd(newUser)
 
             setShowToast(true)
             setSuccess(true)

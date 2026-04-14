@@ -22,3 +22,14 @@ export interface User {
   nivel: Nivel;
   aceptaTerminos: boolean;
 }
+
+export interface CreateUser {
+  nombre: string;
+  email: string;
+  edad: number;
+  pais: Pais;
+  modalidad: Modalidad;
+  tecnologias: Tecnologias;
+  nivel: Nivel;
+  aceptaTerminos: boolean;
+}
