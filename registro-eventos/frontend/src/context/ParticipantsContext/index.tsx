@@ -1,24 +1,25 @@
-import { createContext, useState } from 'react'
-import type { User } from '../../types/user.types';
+import { createContext, useReducer } from 'react'
+import ParticipantsReducer from '../../reducers/ParticipantsReducer';
+import { initialState, type ParticipantsAction, type ParticipantsState } from '../../types/reducer.types';
 
 interface ProviderProps {
     children: React.ReactNode
 }
 
 interface ContextType {
-    participants: User[],
-    setParticipants: React.Dispatch<React.SetStateAction<User[]>>
+    state: ParticipantsState,
+    dispatch: React.Dispatch<ParticipantsAction>
 }
 
 const ParticipantsContext = createContext<ContextType | null>(null);
 
 const ParticipantsContextProvider = ({ children }: ProviderProps) => {
 
-    const [participants, setParticipants] = useState<User[]>([])
+    const [state, dispatch] = useReducer(ParticipantsReducer, initialState)
 
     const data = {
-        participants,
-        setParticipants
+        state,
+        dispatch
     }
 
     return (<ParticipantsContext.Provider value={data}>{children}</ParticipantsContext.Provider>)

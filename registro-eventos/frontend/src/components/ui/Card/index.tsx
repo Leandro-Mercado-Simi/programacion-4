@@ -5,10 +5,11 @@ import CustomButton from "../Button";
 type UserCardProps = {
   user: User;
   deleteParticipant: (id: number) => void;
+  onEdit: (user: User) => void;
 }
 
 
-const UserCard = ({ user, deleteParticipant }: UserCardProps) => {
+const UserCard = ({ user, deleteParticipant, onEdit }: UserCardProps) => {
 
   const levelStyles = {
     Principiante: "bg-green-100 text-green-700",
@@ -16,6 +17,13 @@ const UserCard = ({ user, deleteParticipant }: UserCardProps) => {
     Avanzado: "bg-red-100 text-red-700"
   }
 
+  const handleEdit = () => {
+    onEdit(user)
+    document.getElementById('form-section')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }
 
   return (
     <div className="bg-violet-100 border rounded-xl shadow-md overflow-hidden flex flex-col h-full w-full max-w-[400px] max-h-[480px] mx-auto hover:scale-105 transition-transform duration-200">
@@ -49,9 +57,10 @@ const UserCard = ({ user, deleteParticipant }: UserCardProps) => {
         </div>
       </div>
       <div className="flex justify-center align-middle pb-2">
-        <CustomButton size="sm" variant="danger" onClick={() => deleteParticipant(user.id)}>Eliminar participante</CustomButton>
+        <CustomButton size="sm" variant="danger" onClick={() => deleteParticipant(user.id)}>Eliminar</CustomButton>
+        <CustomButton size="sm" variant="secondary" onClick={handleEdit}>Editar</CustomButton>
       </div>
-    </div>
+    </div >
   )
 }
 

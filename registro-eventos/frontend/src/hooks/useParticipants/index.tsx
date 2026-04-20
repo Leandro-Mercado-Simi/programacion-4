@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import ParticipantsContext from '../../context/ParticipantsContext'
 import useApi from '../useApi'
-import type { CreateUser, User } from '../../types/user.types'
+import type { CreateUser, UpdateUserData, User } from '../../types/user.types'
 
 interface ApiResponse<T> {
     response: string;
@@ -10,12 +10,19 @@ interface ApiResponse<T> {
     data: T;
 }
 
+/* interface ApiResponseSingle {
+    response: string,
+    error: boolean,
+    message: string,
+    data: User
+} */
+
 const useParticipants = () => {
 
     const context = useContext(ParticipantsContext)
     if (!context) throw new Error("useParticipants debe usarse dentro del provider")
 
-    const { participants, setParticipants } = context
+    const { state, dispatch } = context
 
     const { loading, error, execute } = useApi<ApiResponse<User[]>>()
 
@@ -44,15 +51,29 @@ const useParticipants = () => {
             url: "/participantes"
         })
 
-        if (data) setParticipants(data.data)
+        if (data) dispatch({ type: 'SET_PARTICIPANTS', payload: data.data })
+    }
+
+    const updateParticipant = async (id: number, updatedData: UpdateUserData) => {
+        dispatch({
+            type: 'UPDATE_PARTICIPANT',
+            payload: { id, data: updatedData }
+        })
+
+        await execute({
+            method: "PATCH",
+            url: `/participantes/${id}`,
+            data: updatedData
+        })
     }
 
     return {
-        participants,
+        participants: state.participants,
         loading,
         error,
         onAdd: addParticipant,
         onDelete: deleteParticipant,
+        onUpdate: updateParticipant,
         getAll: getParticipants
     }
 }

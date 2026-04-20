@@ -81,6 +81,32 @@ export const createUser = async (req: Request, res: Response, next: NextFunction
   }
 };
 
+export const updateUser = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const numberId = Number(id);
+
+    const updatedUser = await userService.updateUser(numberId, req.body);
+
+    if (updatedUser) {
+      return res.status(200).send({
+        response: "OK",
+        error: false,
+        message: "Usuario actualizado con éxito",
+        data: updateUser,
+      });
+    } else {
+      return res.status(404).send({
+        response: "ERROR",
+        error: true,
+        message: "Usuario no encontrado, no se pudo actualizar el usuario",
+      });
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const deleteUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;

@@ -1,5 +1,5 @@
 import * as userRepo from "../repositories/user.repository";
-import { CreateUserDTO, UserDTO } from "../types/user.types";
+import { CreateUserDTO, UpdateUserDTO, UserDTO } from "../types/user.types";
 
 export const findAllUsers = async (): Promise<UserDTO[]> => {
   return await userRepo.findAll();
@@ -22,6 +22,10 @@ export const createNewUser = async (data: CreateUserDTO): Promise<UserDTO> => {
 
   return await userRepo.createUser(data);
 };
+
+export const updateUser = async (id: number, data: Partial<UpdateUserDTO>): Promise<UserDTO> => {
+  return await userRepo.updateUser(id, data)
+}
 
 export const deleteUser = async (id: number): Promise<UserDTO> => {
   return await userRepo.deletedUser(id);

@@ -6,7 +6,7 @@ import { UserDTO } from "../types/user.types";
 export const toUserDTO = (user: PrismaUser): UserDTO => {
   return {
     ...user,
-    tecnologias: JSON.parse(user.tecnologias),
+    tecnologias: JSON.parse(user.tecnologias) as string[],
   };
 };
 

@@ -1,11 +1,13 @@
 import CustomInput from "../../components/ui/CustomInput"
 import { countriesOptions, levelOptions, modOptions, technologiesOptions } from "../../constants/user.options"
 import { useState } from "react"
-import type { CreateUser, Modalidad, Nivel, Pais, Tecnologias } from "../../types/user.types";
+import type { Modalidad, Nivel, Pais, Tecnologias, User } from "../../types/user.types";
 import Toast from "../../components/ui/Toasts";
+import useParticipants from "../../hooks/useParticipants";
 
 type FormProps = {
-    onAdd: (newUser: CreateUser) => Promise<void>
+    editingUser?: User | null,
+    onClearEditing: () => void
 }
 
 interface FormData {
@@ -19,20 +21,22 @@ interface FormData {
     aceptaTerminos: boolean;
 }
 
-const Form = ({ onAdd }: FormProps) => {
+const Form = ({ editingUser, onClearEditing }: FormProps) => {
+
+    const { onAdd, onUpdate } = useParticipants()
 
     const [showToast, setShowToast] = useState(false);
     const [success, setSuccess] = useState(false);
 
     const [formData, setFormData] = useState<FormData>({
-        nombre: "",
-        email: "",
-        edad: 0,
-        pais: "",
-        modalidad: "",
-        tecnologias: [],
-        nivel: "",
-        aceptaTerminos: false
+        nombre: editingUser?.nombre ?? "",
+        email: editingUser?.email ?? "",
+        edad: editingUser?.edad ?? 0,
+        pais: editingUser?.pais ?? "",
+        modalidad: editingUser?.modalidad ?? "",
+        tecnologias: editingUser?.tecnologias.filter(Boolean) as string[] ?? [],
+        nivel: editingUser?.nivel ?? "",
+        aceptaTerminos: editingUser?.aceptaTerminos ?? false
     })
 
     const [errors, setErrors] = useState({
@@ -145,25 +149,32 @@ const Form = ({ onAdd }: FormProps) => {
 
     const handleSubmit = (evt: React.MouseEvent) => {
         evt.preventDefault()
-
         const isValid = validateForm();
 
         if (isValid) {
-            const newUser: CreateUser = {
-                nombre: formData.nombre,
-                email: formData.email,
-                edad: Number(formData.edad),
-                pais: formData.pais as Pais,
-                modalidad: formData.modalidad as Modalidad,
-                tecnologias: formData.tecnologias as Tecnologias,
-                nivel: formData.nivel as Nivel,
-                aceptaTerminos: formData.aceptaTerminos
+            if (editingUser) {
+                onUpdate(editingUser.id, {
+                    nombre: formData.nombre,
+                    email: formData.email,
+                    edad: Number(formData.edad),
+                    pais: formData.pais as Pais,
+                    modalidad: formData.modalidad as Modalidad,
+                    tecnologias: formData.tecnologias as Tecnologias,
+                    nivel: formData.nivel as Nivel,
+                    aceptaTerminos: formData.aceptaTerminos
+                })
+            } else {
+                onAdd({
+                    ...formData,
+                    edad: Number(formData.edad),
+                    pais: formData.pais as Pais,
+                    modalidad: formData.modalidad as Modalidad,
+                    tecnologias: formData.tecnologias as Tecnologias,
+                    nivel: formData.nivel as Nivel
+                })
             }
 
-            // console.log("FORMDATA: ", formData)
-
-            onAdd(newUser)
-
+            onClearEditing()
             setShowToast(true)
             setSuccess(true)
 
@@ -192,12 +203,21 @@ const Form = ({ onAdd }: FormProps) => {
         }
     }
 
+
     return (
-        <div className="bg-lightGray rounded-xl shadow-lg sm:p-4 md:p-6 lg:p-8 w-full max-w-4xl" >
-            {(showToast && success) && <Toast message="Participante registrado con éxito" variant="success" onClose={() => setShowToast(false)} />}
+        <div className="bg-lightGray rounded-xl shadow-lg sm:p-4 md:p-6 lg:p-8 w-full max-w-4xl" id="form-section" >
+            {showToast && success && (
+                <Toast
+                    message={editingUser
+                        ? "Participante actualizado con éxito"
+                        : "Participante registrado con éxito"}
+                    variant="success"
+                    onClose={() => setShowToast(false)}
+                />
+            )}
             {(showToast && !success) && <Toast message="No se pudo completar el registro" variant="danger" onClose={() => setShowToast(false)} />}
             <h2 className="text-2xl font-bold mb-4 pl-4 pt-4 md:p-0 text-primaryDark">
-                Registrarme
+                {editingUser ? "Editar participante" : "Registrarme"}
             </h2>
             <form className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
                 <div className="md:col-span-1 lg:col-span-1">

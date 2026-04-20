@@ -33,3 +33,10 @@ export interface CreateUser {
   nivel: Nivel;
   aceptaTerminos: boolean;
 }
+
+export type UpdateUserData = Partial<CreateUser>;
+
+export type UpdateUserPayload = {
+  id: number;
+  data: UpdateUserData;
+};

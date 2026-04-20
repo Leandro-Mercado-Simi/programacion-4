@@ -1,14 +1,16 @@
 import { useState } from "react"
-import type { User } from "../../types/user.types"
 import UserCard from "../../components/ui/Card"
 import FilterBar from "../FilterBar"
+import useParticipants from "../../hooks/useParticipants"
+import type { User } from "../../types/user.types"
 
-type ParticipantsProps = {
-    users: User[],
-    onDelete: (id: number) => Promise<void>
+interface ParticipantsGridProps {
+    onEdit: (user: User) => void
 }
 
-const ParticipantsGrid = ({ users, onDelete }: ParticipantsProps) => {
+const ParticipantsGrid = ({ onEdit }: ParticipantsGridProps) => {
+
+    const { participants, onDelete } = useParticipants()
 
     const [currentPage, setCurrentPage] = useState(1);
     const [filters, setFilters] = useState({
@@ -17,24 +19,24 @@ const ParticipantsGrid = ({ users, onDelete }: ParticipantsProps) => {
         nivel: "Todos"
     })
 
-    const filteredUsers = users.filter((user) => {
-        const filteredByName = user.nombre.toLowerCase().includes(filters.nombre.toLowerCase());
+    const filteredUsers = participants.filter((participant) => {
+        const filteredByName = participant.nombre.toLowerCase().includes(filters.nombre.toLowerCase());
 
-        const filteredByMod = filters.modalidad === "Todas" ? true : user.modalidad === filters.modalidad;
+        const filteredByMod = filters.modalidad === "Todas" ? true : participant.modalidad === filters.modalidad;
 
-        const filteredByLevel = filters.nivel === "Todos" ? true : user.nivel === filters.nivel
+        const filteredByLevel = filters.nivel === "Todos" ? true : participant.nivel === filters.nivel
 
         return filteredByName && filteredByMod && filteredByLevel
     })
 
-    const usersPerPage = 8;
+    const participantsPerPage = 8;
 
-    const indexLastUser = currentPage * usersPerPage;
-    const indexFirstUser = indexLastUser - usersPerPage;
+    const indexLastParticipant = currentPage * participantsPerPage;
+    const indexFirtsParticipant = indexLastParticipant - participantsPerPage;
 
-    const currentUsers = filteredUsers.slice(indexFirstUser, indexLastUser)
+    const currentUsers = filteredUsers.slice(indexFirtsParticipant, indexLastParticipant)
 
-    const totalPages = Math.ceil(filteredUsers.length / usersPerPage)
+    const totalPages = Math.ceil(filteredUsers.length / participantsPerPage)
 
     const handleFilterChange = (field: string, value: string) => {
         /* console.log("FILTERED USERS: ", filteredUsers)
@@ -57,7 +59,7 @@ const ParticipantsGrid = ({ users, onDelete }: ParticipantsProps) => {
     return (
         <div>
             <h2 className="mb-2 pt-4 flex justify-center align-center font-bold text-4xl text-white">Participantes</h2>
-            <h6 className="mb-4 flex justify-center align-center font-normal text-white">Cantidad actual de participantes:  {users.length} </h6>
+            <h6 className="mb-4 flex justify-center align-center font-normal text-white">Cantidad actual de participantes:  {participants.length} </h6>
 
             <div className="space-y-8">
                 <div className="w-full mt-2">
@@ -68,7 +70,7 @@ const ParticipantsGrid = ({ users, onDelete }: ParticipantsProps) => {
                     (
                         <div className="my-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 min-h-[500px]">
                             {currentUsers.map((user) => (
-                                <UserCard user={user} key={user.id} deleteParticipant={deleteParticipant} />
+                                <UserCard user={user} key={user.id} deleteParticipant={deleteParticipant} onEdit={onEdit} />
                             ))}
                         </div>
                     ) : (

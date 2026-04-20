@@ -7,12 +7,14 @@ import "./styles/globals.css"
 import ParticipantsGrid from './modules/Participants'
 import CustomButton from './components/ui/Button'
 import useParticipants from './hooks/useParticipants'
+import type { User } from './types/user.types'
 
 
 function App() {
 
-  const { participants, getAll, onAdd, onDelete } = useParticipants()
+  const { getAll } = useParticipants()
 
+  const [editingUser, setEditingUser] = useState<User | null>(null)
   const [isVisible, setIsVisible] = useState(false)
 
   const headerRef = useRef<HTMLDivElement | null>(null);
@@ -63,10 +65,10 @@ function App() {
         <Header scrollToForm={() => scrollToSection('form')} />
       </section>
       <section ref={formRef} className='form-container bg-dark-surface'>
-        <Form onAdd={onAdd} />
+        <Form key={editingUser?.id ?? 'new'} editingUser={editingUser} onClearEditing={() => setEditingUser(null)}/>
       </section >
       <section ref={participantsRef} className='participants-section' >
-        <ParticipantsGrid users={participants} onDelete={onDelete} />
+        <ParticipantsGrid onEdit={setEditingUser} />
         <div className='w-full flex justify-center mt-4'>
           <CustomButton variant='secondary' size='md' onClick={() => resetData()} >Resetear Datos</CustomButton>
         </div>

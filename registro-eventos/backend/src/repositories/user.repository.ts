@@ -1,6 +1,7 @@
-import { CreateUserDTO, UserDTO } from "../types/user.types";
+import { CreateUserDTO, UpdateUserDTO, UserDTO } from "../types/user.types";
 import prisma from "../prisma/client";
 import { tecnologiasToDb, toUserDTO } from "../mappers/user.mapper";
+import { User } from "@prisma/client";
 
 export const findAll = async (): Promise<UserDTO[]> => {
   const users = await prisma.user.findMany();
@@ -27,6 +28,18 @@ export const createUser = async (data: CreateUserDTO): Promise<UserDTO> => {
   });
 
   return toUserDTO(user);
+};
+
+export const updateUser = async (id: number, data: Partial<UpdateUserDTO>): Promise<UserDTO> => {
+  const { tecnologias, ...rest } = data;
+  const updatedUser = await prisma.user.update({
+    where: { id },
+    data: {
+      ...rest,
+      ...(tecnologias && { tecnologias: tecnologiasToDb(tecnologias) }),
+    },
+  });
+  return toUserDTO(updatedUser);
 };
 
 export const deletedUser = async (id: number) => {
