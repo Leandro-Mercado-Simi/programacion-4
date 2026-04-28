@@ -1,28 +1,21 @@
 import type { User } from "../../../types/user.types"
 import profile from '../../../assets/usuario.png'
 import CustomButton from "../Button";
+import { useNavigate } from "react-router-dom";
 
 type UserCardProps = {
   user: User;
   deleteParticipant: (id: number) => void;
-  onEdit: (user: User) => void;
 }
 
+const UserCard = ({ user, deleteParticipant }: UserCardProps) => {
 
-const UserCard = ({ user, deleteParticipant, onEdit }: UserCardProps) => {
+  const navigate = useNavigate()
 
   const levelStyles = {
     Principiante: "bg-green-100 text-green-700",
     Intermedio: "bg-yellow-100 text-yellow-700",
     Avanzado: "bg-red-100 text-red-700"
-  }
-
-  const handleEdit = () => {
-    onEdit(user)
-    document.getElementById('form-section')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    })
   }
 
   return (
@@ -58,7 +51,7 @@ const UserCard = ({ user, deleteParticipant, onEdit }: UserCardProps) => {
       </div>
       <div className="flex justify-center align-middle pb-2">
         <CustomButton size="sm" variant="danger" onClick={() => deleteParticipant(user.id)}>Eliminar</CustomButton>
-        <CustomButton size="sm" variant="secondary" onClick={handleEdit}>Editar</CustomButton>
+        <CustomButton size="sm" variant="secondary" onClick={() => navigate(`/editar/${user.id}`)}>Editar</CustomButton>
       </div>
     </div >
   )

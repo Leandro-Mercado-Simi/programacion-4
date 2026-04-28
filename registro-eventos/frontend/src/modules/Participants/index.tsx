@@ -2,13 +2,8 @@ import { useState } from "react"
 import UserCard from "../../components/ui/Card"
 import FilterBar from "../FilterBar"
 import useParticipants from "../../hooks/useParticipants"
-import type { User } from "../../types/user.types"
 
-interface ParticipantsGridProps {
-    onEdit: (user: User) => void
-}
-
-const ParticipantsGrid = ({ onEdit }: ParticipantsGridProps) => {
+const ParticipantsGrid = () => {
 
     const { participants, onDelete } = useParticipants()
 
@@ -57,7 +52,7 @@ const ParticipantsGrid = ({ onEdit }: ParticipantsGridProps) => {
 
 
     return (
-        <div>
+        <div className="participants-grid-component">
             <h2 className="mb-2 pt-4 flex justify-center align-center font-bold text-4xl text-white">Participantes</h2>
             <h6 className="mb-4 flex justify-center align-center font-normal text-white">Cantidad actual de participantes:  {participants.length} </h6>
 
@@ -70,7 +65,7 @@ const ParticipantsGrid = ({ onEdit }: ParticipantsGridProps) => {
                     (
                         <div className="my-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 min-h-[500px]">
                             {currentUsers.map((user) => (
-                                <UserCard user={user} key={user.id} deleteParticipant={deleteParticipant} onEdit={onEdit} />
+                                <UserCard user={user} key={user.id} deleteParticipant={deleteParticipant} />
                             ))}
                         </div>
                     ) : (

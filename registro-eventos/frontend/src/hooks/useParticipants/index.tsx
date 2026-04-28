@@ -10,13 +10,6 @@ interface ApiResponse<T> {
     data: T;
 }
 
-/* interface ApiResponseSingle {
-    response: string,
-    error: boolean,
-    message: string,
-    data: User
-} */
-
 const useParticipants = () => {
 
     const context = useContext(ParticipantsContext)
@@ -25,6 +18,7 @@ const useParticipants = () => {
     const { state, dispatch } = context
 
     const { loading, error, execute } = useApi<ApiResponse<User[]>>()
+    const { execute: executeSinge } = useApi<ApiResponse<User>>()
 
     const addParticipant = async (newUser: CreateUser) => {
         await execute({
@@ -67,6 +61,15 @@ const useParticipants = () => {
         })
     }
 
+    const getById = async (id: number) => {
+        const data = await executeSinge({
+            method: "GET",
+            url: `/participantes/${id}`
+        })
+
+        return data ? data.data : null
+    }
+
     return {
         participants: state.participants,
         loading,
@@ -74,7 +77,8 @@ const useParticipants = () => {
         onAdd: addParticipant,
         onDelete: deleteParticipant,
         onUpdate: updateParticipant,
-        getAll: getParticipants
+        getAll: getParticipants,
+        getById
     }
 }
 

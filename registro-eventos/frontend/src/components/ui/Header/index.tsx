@@ -1,12 +1,10 @@
+import { useNavigate } from "react-router-dom"
 import headerBG from "../../../assets/headerBG.jpg"
 import CustomButton from "../Button"
 
-type HeaderProps = {
-    scrollToForm?: () => void;
-}
+const Header = () => {
 
-const Header = ({ scrollToForm }: HeaderProps) => {
-
+    const navigate = useNavigate();
 
     return (
         <header className="relative h-screen flex items-center justify-center text-center header"  >
@@ -27,7 +25,7 @@ const Header = ({ scrollToForm }: HeaderProps) => {
                     Innovación en movimiento
                 </p>
 
-                <CustomButton variant="primary" onClick={scrollToForm}>
+                <CustomButton variant="primary" onClick={() => navigate("/nuevo")}>
                     Inscribirme
                 </CustomButton>
             </div>

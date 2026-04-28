@@ -6,6 +6,62 @@
   scroll-behavior: smooth;
 }
 
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.page-component-container {
+  /* border: 2px solid blue; */
+  min-height: 100vh;
+  width: 100;
+  background-image:
+    linear-gradient(
+      330deg,
+      rgba(99, 102, 241, 0.03) 0%,
+      rgba(99, 102, 241, 0.02) 33.333%,
+      rgba(139, 92, 246, 0.03) 33.333%,
+      rgba(139, 92, 246, 0.02) 66.666%,
+      rgba(79, 70, 229, 0.03) 66.666%,
+      rgba(79, 70, 229, 0.02) 100%
+    ),
+    linear-gradient(
+      66deg,
+      rgba(139, 92, 246, 0.04) 0%,
+      rgba(139, 92, 246, 0.03) 33.333%,
+      rgba(99, 102, 241, 0.04) 33.333%,
+      rgba(99, 102, 241, 0.03) 66.666%,
+      rgba(79, 70, 229, 0.04) 66.666%,
+      rgba(79, 70, 229, 0.04) 100%
+    ),
+    linear-gradient(
+      225deg,
+      rgba(79, 70, 229, 0.04) 0%,
+      rgba(79, 70, 229, 0.03) 33.333%,
+      rgba(139, 92, 246, 0.04) 33.333%,
+      rgba(139, 92, 246, 0.03) 66.666%,
+      rgba(99, 102, 241, 0.04) 66.666%,
+      rgba(99, 102, 241, 0.04) 100%
+    ),
+    linear-gradient(120deg, #0f172a, #4f46e5, #8b5cf6);
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+  /* backdrop-filter: blur(2px); */
+  background-color: rgba(15, 23, 42, 0.3);
+}
+
+.form-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.participants-grid-component {
+  padding: 20px 0;
+}
+
 .nav-blur {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);

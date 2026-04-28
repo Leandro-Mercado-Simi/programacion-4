@@ -8,6 +8,7 @@ import useParticipants from "../../hooks/useParticipants";
 type FormProps = {
     editingUser?: User | null,
     onClearEditing: () => void
+    onSuccess: () => void
 }
 
 interface FormData {
@@ -21,7 +22,7 @@ interface FormData {
     aceptaTerminos: boolean;
 }
 
-const Form = ({ editingUser, onClearEditing }: FormProps) => {
+const Form = ({ editingUser, onClearEditing, onSuccess }: FormProps) => {
 
     const { onAdd, onUpdate } = useParticipants()
 
@@ -201,6 +202,8 @@ const Form = ({ editingUser, onClearEditing }: FormProps) => {
                 setShowToast(false)
             }, 3000)
         }
+
+        onSuccess()
     }
 
 
