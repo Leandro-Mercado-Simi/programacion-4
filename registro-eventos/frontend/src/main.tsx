@@ -1,17 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import "./styles/globals.css"
-import App from './App.tsx'
-import { ParticipantsContextProvider } from './context/ParticipantsContext/index.tsx'
-import { BrowserRouter } from 'react-router-dom'
+import App from './app/App.tsx'
+import { ParticipantsContextProvider } from './features/participants/context/participants.context.tsx'
+import { AuthContextProvider } from './features/auth/context/auth.context.tsx'
 
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <AuthContextProvider>
       <ParticipantsContextProvider>
         <App />
       </ParticipantsContextProvider>
-    </BrowserRouter>
+    </AuthContextProvider>
   </StrictMode>,
 )

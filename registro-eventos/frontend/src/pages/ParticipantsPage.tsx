@@ -1,4 +1,4 @@
-import ParticipantsGrid from "../modules/Participants"
+import ParticipantsGrid from "../features/participants/components/ParticipantsGrid"
 
 const ParticipantsPage = () => {
 

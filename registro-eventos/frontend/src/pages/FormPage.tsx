@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
-import Form from "../modules/Form"
-import type { User } from "../types/user.types"
+import Form from "../features/participants/form/ParticipantsForm"
+import type { User } from "../features/participants/types/participants.types"
 import { useNavigate, useParams } from "react-router-dom"
-import useParticipants from "../hooks/useParticipants"
+import useParticipants from "../features/participants/hooks/useParticipants"
+import { ROUTES } from "../shared/constants/routes"
 
 const FormPage = () => {
 
@@ -25,7 +26,7 @@ const FormPage = () => {
     }, [id])
 
     const onSuccess = () => {
-        navigate("/")
+        navigate(ROUTES.ALL)
     }
 
     return (

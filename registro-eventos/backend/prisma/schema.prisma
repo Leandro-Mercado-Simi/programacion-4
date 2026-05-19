@@ -32,6 +32,11 @@ enum Nivel {
   Principiante
 }
 
+enum Role {
+  Admin
+  Consulta
+}
+
 model User {
   id             Int       @id @default(autoincrement())
   nombre         String    @db.VarChar(20)
@@ -42,4 +47,13 @@ model User {
   tecnologias    String
   nivel          Nivel
   aceptaTerminos Boolean
+}
+
+model UsuarioDB {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      Role     @default(Consulta)
+
+  @@map("usuarios_db")
 }
