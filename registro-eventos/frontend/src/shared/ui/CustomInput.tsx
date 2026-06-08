@@ -5,7 +5,7 @@ import RadioInput from "./RadioInput"
 import CheckboxInput from "./CheckboxInput"
 
 type InputBaseProps = {
-    id: string,
+    id?: string,
     label: string,
     name: string,
     value?: string | number,
@@ -18,6 +18,7 @@ type InputBaseProps = {
 type TextInputProps = InputBaseProps & {
     type: "text" | "email" | "number" | "password"
     onChange: (evt: React.ChangeEvent<HTMLInputElement>) => void
+    inputRef?: React.RefObject<HTMLInputElement | null>
 }
 
 type SelectInputProps = InputBaseProps & {
@@ -25,6 +26,7 @@ type SelectInputProps = InputBaseProps & {
     options: SelectOption[],
     value: string,
     onChange: (evt: React.ChangeEvent<HTMLSelectElement>) => void
+    inputRef?: React.RefObject<HTMLSelectElement | null>
 }
 
 type RadioInputProps = InputBaseProps & {

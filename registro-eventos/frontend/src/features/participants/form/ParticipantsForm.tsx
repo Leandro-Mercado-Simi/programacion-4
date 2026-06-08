@@ -1,6 +1,6 @@
 import CustomInput from "../../../shared/ui/CustomInput"
 import { countriesOptions, levelOptions, modOptions, technologiesOptions } from "../../../shared/constants/user.options"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { Modalidad, Nivel, Pais, Tecnologias, User } from "../types/participants.types";
 import Toast from "../../../shared/ui/Toast";
 import useParticipants from "../hooks/useParticipants";
@@ -25,6 +25,7 @@ interface FormData {
 const Form = ({ editingUser, onClearEditing, onSuccess }: FormProps) => {
 
     const { onAdd, onUpdate } = useParticipants()
+    const inputNameRef = useRef<HTMLInputElement>(null);
 
     const [showToast, setShowToast] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -50,6 +51,13 @@ const Form = ({ editingUser, onClearEditing, onSuccess }: FormProps) => {
         nivel: "",
         aceptaTerminos: "",
     })
+
+
+    useEffect(() => {
+        if (inputNameRef?.current) {
+            inputNameRef.current.focus()
+        }
+    }, [])
 
     const handleChange = (evt: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value, type } = evt.target;
@@ -223,7 +231,7 @@ const Form = ({ editingUser, onClearEditing, onSuccess }: FormProps) => {
             </h2>
             <form className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
                 <div className="md:col-span-1 lg:col-span-1">
-                    <CustomInput id="nombre" label="Nombre" name="nombre" type="text" variant="primary" disabled={false} value={formData.nombre} onChange={handleChange} error={errors.nombre} />
+                    <CustomInput inputRef={inputNameRef} id="nombre" label="Nombre" name="nombre" type="text" variant="primary" disabled={false} value={formData.nombre} onChange={handleChange} error={errors.nombre} />
                 </div>
 
                 <div className="md:col-span-1 lg:col-span-1">

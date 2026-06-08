@@ -1,5 +1,7 @@
+import { useId } from "react"
+
 type RadioInputProps = {
-    id: string,
+    id?: string,
     label: string,
     name: string,
     value: string,
@@ -11,6 +13,9 @@ type RadioInputProps = {
 
 const RadioInput = ({ id, label, name, value, disabled = false, variant = "primary", checked, onChange }: RadioInputProps) => {
 
+    const customId = useId();
+    const radioId = id ?? customId;
+
     const variants = {
         primary: "accent-primary",
         secondary: "accent-secondary",
@@ -21,7 +26,7 @@ const RadioInput = ({ id, label, name, value, disabled = false, variant = "prima
         <div className="flex justify-normal gap-4">
             <input
                 type="radio"
-                id={id}
+                id={radioId}
                 name={name}
                 value={value}
                 disabled={disabled}
@@ -31,7 +36,7 @@ const RadioInput = ({ id, label, name, value, disabled = false, variant = "prima
             />
 
             <label
-                htmlFor={id}
+                htmlFor={radioId}
                 className="text-base text-darkGray cursor-pointer"
             >
                 {label}

@@ -1,7 +1,8 @@
+import { useId } from "react"
 import type { SelectOption } from "../../features/participants/types/participants.types"
 
 type SelectInputProps = {
-    id: string,
+    id?: string,
     label: string,
     name: string,
     error?: string,
@@ -10,10 +11,14 @@ type SelectInputProps = {
     variant?: "primary" | "secondary" | "danger",
     options: SelectOption[],
     onChange: (evt: React.ChangeEvent<HTMLSelectElement>) => void
+    inputRef?: React.RefObject<HTMLSelectElement | null>
 
 }
 
-const SelectInput = ({ id, label, name, error, disabled = false, variant = "primary", options, onChange, value }: SelectInputProps) => {
+const SelectInput = ({ inputRef, id, label, name, error, disabled = false, variant = "primary", options, onChange, value }: SelectInputProps) => {
+
+    const customId = useId();
+    const selectId = id ?? customId
 
     const variants = {
         primary: "ring-gray focus:ring-primary",
@@ -30,7 +35,8 @@ const SelectInput = ({ id, label, name, error, disabled = false, variant = "prim
     return (
         <div className="input-container">
             <select
-                id={id}
+                ref={inputRef}
+                id={selectId}
                 name={name}
                 disabled={disabled}
                 value={value}
@@ -47,7 +53,7 @@ const SelectInput = ({ id, label, name, error, disabled = false, variant = "prim
             </select>
 
             <label
-                htmlFor={id}
+                htmlFor={selectId}
                 className={`
                     input-label
                     ${!value ? "top-2 scale-100 text-gray-500" : "-top-3 scale-75"}

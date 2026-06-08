@@ -1,5 +1,7 @@
+import { useId } from "react"
+
 type CheckboxInputProps = {
-    id: string,
+    id?: string,
     label: string,
     name: string,
     value: string,
@@ -11,6 +13,9 @@ type CheckboxInputProps = {
 
 const CheckboxInput = ({ id, label, name, checked, disabled = false, variant = "primary", value, onChange }: CheckboxInputProps) => {
 
+    const customId = useId();
+    const checkId = id ?? customId
+
     const variants = {
         primary: "accent-primary",
         secondary: "accent-secondary",
@@ -21,7 +26,7 @@ const CheckboxInput = ({ id, label, name, checked, disabled = false, variant = "
         <div className="flex items-center gap-2">
             <input
                 type="checkbox"
-                id={id}
+                id={checkId}
                 name={name}
                 value={value}
                 checked={checked}
@@ -31,7 +36,7 @@ const CheckboxInput = ({ id, label, name, checked, disabled = false, variant = "
             />
 
             <label
-                htmlFor={id}
+                htmlFor={checkId}
                 className="text-sm text-darkGray cursor-pointer"
             >
                 {label}

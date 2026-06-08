@@ -1,5 +1,7 @@
+import { useId } from "react"
+
 type TextInputProps = {
-    id: string,
+    id?: string,
     label: string,
     type: "text" | "email" | "password" | "number",
     name: string,
@@ -8,9 +10,13 @@ type TextInputProps = {
     disabled?: boolean,
     variant?: "primary" | "secondary" | "danger"
     onChange: (evt: React.ChangeEvent<HTMLInputElement>) => void
+    inputRef?: React.RefObject<HTMLInputElement | null>
 }
 
-const TextInput = ({ id, label, type, name, error, disabled = false, variant = "primary", value, onChange }: TextInputProps) => {
+const TextInput = ({ inputRef, id, label, type, name, error, disabled = false, variant = "primary", value, onChange }: TextInputProps) => {
+
+    const customId = useId();
+    const inputId = id ?? customId
 
     const variants = {
         primary: "ring-gray focus:ring-primary",
@@ -27,7 +33,8 @@ const TextInput = ({ id, label, type, name, error, disabled = false, variant = "
     return (
         <div className="input-container">
             <input
-                id={id}
+                ref={inputRef}
+                id={inputId}
                 type={type}
                 name={name}
                 disabled={disabled}
@@ -42,7 +49,7 @@ const TextInput = ({ id, label, type, name, error, disabled = false, variant = "
             />
 
             <label
-                htmlFor={id}
+                htmlFor={inputId}
                 className={`
                     input-label
                     peer-placeholder-shown:top-2

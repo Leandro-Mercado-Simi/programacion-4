@@ -1,6 +1,7 @@
 import CustomInput from "../../../shared/ui/CustomInput";
 import type { SelectOption } from "../types/participants.types";
 import CustomButton from '../../../shared/ui/Button';
+import { useEffect, useRef } from "react";
 
 const selectMod: SelectOption[] = [
     { label: "Todas", value: "Todas" },
@@ -25,11 +26,28 @@ type FilterBarProps = {
 
 const FilterBar = ({ filters, onChange, setFilters }: FilterBarProps) => {
 
+    const filterRef = useRef<HTMLInputElement>(null)
+
+    useEffect(() => {
+        const handleSearch = (evt: KeyboardEvent) => {
+            if ((evt.ctrlKey && evt.key == "f") && (filterRef?.current)) {
+                evt.preventDefault();
+                filterRef.current.focus()
+            }
+        }
+
+        window.addEventListener("keydown", handleSearch)
+
+        return () => window.removeEventListener("keydown", handleSearch)
+    }, [])
+
+
     return (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4 align-middle min-h-6 p-4 bg-lightGray rounded-lg">
             <h3 className="text-lg font-bold text-black m-0 p-0">Búsqueda</h3>
 
             <CustomInput
+                inputRef={filterRef}
                 id="filter_nombre"
                 label="Nombre"
                 name="nombre"
